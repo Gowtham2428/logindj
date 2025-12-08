@@ -16,7 +16,7 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Detect if running on PythonAnywhere
+# Detect PythonAnywhere via environment variable set in WSGI
 ON_PYTHONANYWHERE = 'PYTHONANYWHERE_DOMAIN' in os.environ
 
 # Quick-start development settings - unsuitable for production
@@ -26,10 +26,9 @@ ON_PYTHONANYWHERE = 'PYTHONANYWHERE_DOMAIN' in os.environ
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-_nao*qdwgt$bew8&uzd@oc$u^5a^hmln+w14^qznl1z#g-2f%n')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = not ON_PYTHONANYWHERE  # False on PythonAnywhere, True locally
+DEBUG = not ON_PYTHONANYWHERE
 
 if ON_PYTHONANYWHERE:
-    # PythonAnywhere hostname format: username.pythonanywhere.com
     ALLOWED_HOSTS = [os.environ.get('PYTHONANYWHERE_DOMAIN', '')]
 else:
     ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
@@ -82,7 +81,6 @@ WSGI_APPLICATION = 'login_system.wsgi.application'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
 if ON_PYTHONANYWHERE:
-    # PythonAnywhere database configuration
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
@@ -97,7 +95,6 @@ if ON_PYTHONANYWHERE:
         }
     }
 else:
-    # Local development database configuration
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
@@ -148,15 +145,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
 STATIC_URL = '/static/'
-
-if ON_PYTHONANYWHERE:
-    # PythonAnywhere static files configuration
-    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-    STATICFILES_DIRS = [BASE_DIR / 'static']
-else:
-    # Local development
-    STATICFILES_DIRS = [BASE_DIR / 'static']
-    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Login URLs
 LOGIN_URL = 'login'

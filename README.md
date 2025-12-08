@@ -125,9 +125,6 @@ login_system/
 │── manage.py
 │── requirements.txt
 │── README.md
-│── PYTHONANYWHERE_DEPLOYMENT.md
-│── wsgi_pythonanywhere.py
-│── .gitignore
 ```
 
 ## 🎯 Usage
@@ -145,36 +142,16 @@ login_system/
 - Password validation (minimum 8 characters)
 - Secure password storage in database
 
-## 🌐 Deployment to PythonAnywhere
-
-This project is configured for easy deployment to PythonAnywhere. The settings automatically detect when running on PythonAnywhere and adjust accordingly.
-
-### Quick Deployment Steps:
-
-1. **Upload your code** to PythonAnywhere (via Git or Files tab)
-2. **Set up virtual environment** and install dependencies
-3. **Create database** in PythonAnywhere Databases tab
-4. **Update WSGI file** with content from `wsgi_pythonanywhere.py`
-5. **Run migrations**: `python manage.py migrate`
-6. **Collect static files**: `python manage.py collectstatic`
-7. **Reload your web app**
-
-For detailed step-by-step instructions, see **[PYTHONANYWHERE_DEPLOYMENT.md](PYTHONANYWHERE_DEPLOYMENT.md)**
-
-### Key Features for PythonAnywhere:
-
-- ✅ Automatic environment detection
-- ✅ PyMySQL support (easier installation)
-- ✅ Static files configuration
-- ✅ Database configuration ready
-- ✅ Production-ready settings
-
 ## 📝 Notes
 
 - The default database configuration uses MySQL. Make sure MySQL is running before starting the server.
-- Settings automatically detect PythonAnywhere environment
 - For production, update `SECRET_KEY` and set `DEBUG = False` in `settings.py`
-- `ALLOWED_HOSTS` is automatically configured for PythonAnywhere
+- Remember to configure `ALLOWED_HOSTS` for production deployment
+
+## 🌐 Deploy to PythonAnywhere
+- Follow `PYTHONANYWHERE_DEPLOYMENT.md` for step-by-step setup.
+- Use `wsgi_pythonanywhere.py` as the WSGI template (edit paths, username, secrets).
+- Set env vars for `SECRET_KEY`, `PYTHONANYWHERE_DOMAIN`, and database credentials in the Web tab or WSGI file.
 
 ## 🐛 Troubleshooting
 
